@@ -1,0 +1,134 @@
+@model IEnumerable<catering_mvc.Models.Meni>
+
+@{
+    ViewData["Title"] = "Premium Meniji";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-star me-3"></i>Premium Meniji</h1>
+        <p>Naša ekskluzivna kolekcija najfinijih menija za posebne prilike</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="alert alert-info" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Prikazani su meniji s cijenom višom od 50€ po osobi
+                </div>
+                <a asp-action="Index" class="btn btn-outline-primary">
+                    <i class="fas fa-arrow-left me-2"></i>Svi Meniji
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                    <div class="card menu-card h-100 border-warning">
+                        <div class="price-badge" style="background: linear-gradient(45deg, #ffd700, #ffed4e);">
+                            <i class="fas fa-crown me-1"></i>@Html.DisplayFor(modelItem => item.CijenaPoOsobi) €
+                        </div>
+                        
+                        <div class="card-header" style="background: linear-gradient(45deg, #ffd700, #ffed4e); color: #1a1a1a;">
+                            <h5 class="mb-0">
+                                <i class="fas fa-star me-2"></i>
+                                @Html.DisplayFor(modelItem => item.Naziv)
+                            </h5>
+                        </div>
+                        
+                        <div class="card-body d-flex flex-column">
+                            <p class="text-muted mb-3 fst-italic">@Html.DisplayFor(modelItem => item.Opis)</p>
+                            
+                            <div class="menu-details flex-grow-1">
+                                <div class="row mb-2">
+                                    <div class="col-sm-6">
+                                        <strong>Paket:</strong>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <span class="badge" style="background: linear-gradient(45deg, #ffd700, #ffed4e); color: #1a1a1a;">
+                                            @Html.DisplayFor(modelItem => item.Paket.Naziv)
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-sm-6">
+                                        <strong>Min. osoba:</strong>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        @Html.DisplayFor(modelItem => item.MinimalniBrojOsoba)
+                                    </div>
+                                </div>
+                                
+                                <div class="premium-menu-details">
+                                    <h6><i class="fas fa-utensils me-2 text-warning"></i>Premium Sastav:</h6>
+                                    <div class="mb-2">
+                                        <strong class="text-primary">Predjelo:</strong> 
+                                        <span class="text-muted">@Html.DisplayFor(modelItem => item.Predjelo)</span>
+                                    </div>
+                                    <div class="mb-2">
+                                        <strong class="text-success">Glavno jelo:</strong> 
+                                        <span class="text-muted">@Html.DisplayFor(modelItem => item.GlavnoJelo)</span>
+                                    </div>
+                                    <div class="mb-2">
+                                        <strong class="text-warning">Desert:</strong> 
+                                        <span class="text-muted">@Html.DisplayFor(modelItem => item.Desert)</span>
+                                    </div>
+                                    <div class="mb-3">
+                                        <strong class="text-info">Piće:</strong> 
+                                        <span class="text-muted">@Html.DisplayFor(modelItem => item.Pice)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <div class="btn-group w-100" role="group">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-warning btn-sm">
+                                        <i class="fas fa-eye"></i> Detalji
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm text-dark">
+                                        <i class="fas fa-edit"></i> Uredi
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-12">
+                <div class="text-center py-5">
+                    <i class="fas fa-star fa-3x text-muted mb-3"></i>
+                    <h3 class="text-muted">Trenutno nema premium menija</h3>
+                    <p class="text-muted">Premium meniji su oni s cijenom višom od 50€ po osobi.</p>
+                    <a asp-action="Create" class="btn btn-primary mt-3">
+                        <i class="fas fa-plus me-2"></i>Dodaj Premium Meni
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .premium-menu-details {
+        border-left: 3px solid #ffd700;
+        padding-left: 15px;
+        background-color: #fffbf0;
+        border-radius: 0 8px 8px 0;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+</style>

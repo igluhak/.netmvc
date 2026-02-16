@@ -1,0 +1,109 @@
+@model IEnumerable<catering_mvc.Models.Meni>
+
+@{
+    ViewData["Title"] = "Svi Meniji";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-book me-3"></i>Naši Meniji</h1>
+        <p>Istražite našu bogatu ponudu ukusnih menija za sve prilike</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="search-box col-md-6">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="form-control" id="searchInput" placeholder="Pretražite menije...">
+                </div>
+                <div>
+                    <a asp-action="Create" class="btn btn-primary me-2">
+                        <i class="fas fa-plus me-2"></i>Dodaj Novi Meni
+                    </a>
+                    <a asp-action="PremiumMenus" class="btn btn-outline-primary">
+                        <i class="fas fa-star me-2"></i>Premium Meniji
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" id="menusContainer">
+        @foreach (var item in Model)
+        {
+            <div class="col-lg-4 col-md-6 mb-4 menu-item fade-in-up">
+                <div class="card menu-card h-100">
+                    <div class="price-badge">@Html.DisplayFor(modelItem => item.CijenaPoOsobi) €</div>
+                    
+                    <div class="card-header">
+                        <h5 class="mb-0">@Html.DisplayFor(modelItem => item.Naziv)</h5>
+                    </div>
+                    
+                    <div class="card-body d-flex flex-column">
+                        <p class="text-muted mb-3">@Html.DisplayFor(modelItem => item.Opis)</p>
+                        
+                        <div class="menu-details flex-grow-1">
+                            <div class="row mb-2">
+                                <div class="col-sm-6">
+                                    <strong>Paket:</strong>
+                                </div>
+                                <div class="col-sm-6">
+                                    <span class="badge badge-gold">@Html.DisplayFor(modelItem => item.Paket.Naziv)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-2">
+                                <div class="col-sm-6">
+                                    <strong>Min. osoba:</strong>
+                                </div>
+                                <div class="col-sm-6">
+                                    @Html.DisplayFor(modelItem => item.MinimalniBrojOsoba)
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <h6><i class="fas fa-utensils me-2"></i>Sastav menija:</h6>
+                                <ul class="list-unstyled">
+                                    <li><strong>Predjelo:</strong> @Html.DisplayFor(modelItem => item.Predjelo)</li>
+                                    <li><strong>Glavno jelo:</strong> @Html.DisplayFor(modelItem => item.GlavnoJelo)</li>
+                                    <li><strong>Desert:</strong> @Html.DisplayFor(modelItem => item.Desert)</li>
+                                    <li><strong>Piće:</strong> @Html.DisplayFor(modelItem => item.Pice)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-auto">
+                            <div class="btn-group w-100" role="group">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#searchInput').on('keyup', function() {
+                var value = $(this).val().toLowerCase();
+                $('#menusContainer .menu-item').filter(function() {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+                });
+            });
+        });
+    </script>
+}

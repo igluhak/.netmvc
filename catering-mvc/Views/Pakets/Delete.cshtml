@@ -1,0 +1,85 @@
+@model catering_mvc.Models.Paket
+
+@{
+    ViewData["Title"] = "Obriši Paket";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-trash me-3 text-danger"></i>Obriši Paket</h1>
+        <p>Potvrdite brisanje paketa</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="alert alert-warning" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <strong>Pažnja!</strong> Ova akcija je nepovratna. Brisanjem paketa obrisati će se i svi povezani meniji!
+            </div>
+
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">@Html.DisplayFor(model => model.Naziv)</h4>
+                </div>
+                
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <h6><i class="fas fa-align-left me-2"></i>Opis</h6>
+                            <p>@Html.DisplayFor(model => model.Opis)</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-list me-2"></i>Broj menija</h6>
+                            <p class="fs-5 fw-bold text-primary">@Html.DisplayFor(model => model.BrojMenija)</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <h6><i class="fas fa-concierge-bell me-2"></i>Dodatne usluge</h6>
+                            <p>@Html.DisplayFor(model => model.DodatneUsluge)</p>
+                        </div>
+                    </div>
+
+                    @if (Model.Meniji.Any())
+                    {
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="alert alert-danger" role="alert">
+                                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Povezani meniji (@Model.Meniji.Count()) koji će biti obrisani:</h6>
+                                    <ul class="mb-0">
+                                        @foreach (var meni in Model.Meniji)
+                                        {
+                                            <li>@meni.Naziv (€@meni.CijenaPoOsobi)</li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                
+                <div class="card-footer bg-light">
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-2"></i>Nazad na listu
+                        </a>
+                        <div>
+                            <a asp-action="Details" asp-route-id="@Model?.Id" class="btn btn-info me-2">
+                                <i class="fas fa-eye me-2"></i>Pogledaj detalje
+                            </a>
+                            <form asp-action="Delete" method="post" style="display: inline;">
+                                <input type="hidden" asp-for="Id" />
+                                <button type="submit" class="btn btn-danger" onclick="return confirm('Jeste li sigurni da želite obrisati ovaj paket i sve povezane menije?')">
+                                    <i class="fas fa-trash me-2"></i>Da, Obriši
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

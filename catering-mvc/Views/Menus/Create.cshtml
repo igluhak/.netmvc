@@ -1,0 +1,128 @@
+@model catering_mvc.Models.Meni
+
+@{
+    ViewData["Title"] = "Dodaj Novi Meni";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-plus me-3"></i>Dodaj Novi Meni</h1>
+        <p>Kreirajte novi meni za vašu kolekciju</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Informacije o meniju</h4>
+                </div>
+                
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Naziv" class="form-label"></label>
+                                    <input asp-for="Naziv" class="form-control" placeholder="Unesite naziv menija" />
+                                    <span asp-validation-for="Naziv" class="text-danger"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="PaketId" class="form-label"></label>
+                                    <select asp-for="PaketId" class="form-control" asp-items="ViewBag.PaketId">
+                                        <option value="">Odaberite paket</option>
+                                    </select>
+                                    <span asp-validation-for="PaketId" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Opis" class="form-label"></label>
+                            <textarea asp-for="Opis" class="form-control" rows="3" placeholder="Opišite meni..."></textarea>
+                            <span asp-validation-for="Opis" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="CijenaPoOsobi" class="form-label"></label>
+                                    <div class="input-group">
+                                        <input asp-for="CijenaPoOsobi" class="form-control" placeholder="0.00" step="0.01" />
+                                        <span class="input-group-text">€</span>
+                                    </div>
+                                    <span asp-validation-for="CijenaPoOsobi" class="text-danger"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="MinimalniBrojOsoba" class="form-label"></label>
+                                    <input asp-for="MinimalniBrojOsoba" class="form-control" placeholder="Minimalan broj osoba" />
+                                    <span asp-validation-for="MinimalniBrojOsoba" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="mb-3"><i class="fas fa-utensils me-2"></i>Sastav Menija</h5>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Predjelo" class="form-label"></label>
+                                    <input asp-for="Predjelo" class="form-control" placeholder="Opišite predjelo" />
+                                    <span asp-validation-for="Predjelo" class="text-danger"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="GlavnoJelo" class="form-label"></label>
+                                    <input asp-for="GlavnoJelo" class="form-control" placeholder="Opišite glavno jelo" />
+                                    <span asp-validation-for="GlavnoJelo" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Desert" class="form-label"></label>
+                                    <input asp-for="Desert" class="form-control" placeholder="Opišite desert" />
+                                    <span asp-validation-for="Desert" class="text-danger"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Pice" class="form-label"></label>
+                                    <input asp-for="Pice" class="form-control" placeholder="Opišite piće" />
+                                    <span asp-validation-for="Pice" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left me-2"></i>Nazad
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Spremi Meni
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

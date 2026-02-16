@@ -1,0 +1,90 @@
+<nav class="navbar navbar-expand-lg navbar-dark elegant-nav">
+    <div class="container">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+            <i class="fas fa-utensils me-2"></i>Elite Catering
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">
+                        <i class="fas fa-home me-1"></i>Početna
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-book me-1"></i>Meniji
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" asp-controller="Menus" asp-action="Index">
+                            <i class="fas fa-list me-1"></i>Svi Meniji
+                        </a></li>
+                        <li><a class="dropdown-item" asp-controller="Menus" asp-action="PremiumMenus">
+                            <i class="fas fa-star me-1"></i>Premium Meniji
+                        </a></li>
+                        <li><a class="dropdown-item" asp-controller="Menus" asp-action="SearchByName">
+                            <i class="fas fa-search me-1"></i>Pretraži Menije
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" asp-controller="Menus" asp-action="Create">
+                            <i class="fas fa-plus me-1"></i>Dodaj Novi
+                        </a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-gift me-1"></i>Paketi
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" asp-controller="Pakets" asp-action="Index">
+                            <i class="fas fa-list me-1"></i>Svi Paketi
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" asp-controller="Pakets" asp-action="Create">
+                            <i class="fas fa-plus me-1"></i>Dodaj Novi
+                        </a></li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#contactModal">
+                        <i class="fas fa-phone me-1"></i>Kontakt
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Contact Modal -->
+<div class="modal fade" id="contactModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-phone me-2"></i>Kontaktirajte nas</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><i class="fas fa-phone text-primary"></i> +385 1 234 5678</p>
+                        <p><i class="fas fa-envelope text-primary"></i> info@elitecatering.hr</p>
+                        <p><i class="fas fa-map-marker-alt text-primary"></i> Zagreb, Hrvatska</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><i class="fas fa-clock text-primary"></i> Radno vrijeme:</p>
+                        <p class="small">Pon - Pet: 9:00 - 18:00</p>
+                        <p class="small">Sub: 9:00 - 14:00</p>
+                        <p class="small">Ned: Zatvoreno</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

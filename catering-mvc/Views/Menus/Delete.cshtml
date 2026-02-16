@@ -1,0 +1,92 @@
+@model catering_mvc.Models.Meni
+
+@{
+    ViewData["Title"] = "Obriši Meni";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-trash me-3 text-danger"></i>Obriši Meni</h1>
+        <p>Potvrdite brisanje menija</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="alert alert-warning" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <strong>Pažnja!</strong> Ova akcija je nepovratna. Jeste li sigurni da želite obrisati ovaj meni?
+            </div>
+
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">@Html.DisplayFor(model => model.Naziv)</h4>
+                </div>
+                
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-8">
+                            <h6><i class="fas fa-align-left me-2"></i>Opis</h6>
+                            <p>@Html.DisplayFor(model => model.Opis)</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-euro-sign me-2"></i>Cijena</h6>
+                            <p class="fs-5 fw-bold text-primary">@Html.DisplayFor(model => model.CijenaPoOsobi) € po osobi</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-gift me-2"></i>Paket</h6>
+                            <span class="badge badge-gold fs-6">@Html.DisplayFor(model => model.Paket.Naziv)</span>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-users me-2"></i>Minimalan broj osoba</h6>
+                            <p>@Html.DisplayFor(model => model.MinimalniBrojOsoba)</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h6><i class="fas fa-utensils me-2"></i>Sastav menija</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li><strong>Predjelo:</strong> @Html.DisplayFor(model => model.Predjelo)</li>
+                                        <li><strong>Glavno jelo:</strong> @Html.DisplayFor(model => model.GlavnoJelo)</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li><strong>Desert:</strong> @Html.DisplayFor(model => model.Desert)</li>
+                                        <li><strong>Piće:</strong> @Html.DisplayFor(model => model.Pice)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-light">
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-2"></i>Nazad na listu
+                        </a>
+                        <div>
+                            <a asp-action="Details" asp-route-id="@Model?.Id" class="btn btn-info me-2">
+                                <i class="fas fa-eye me-2"></i>Pogledaj detalje
+                            </a>
+                            <form asp-action="Delete" method="post" style="display: inline;">
+                                <input type="hidden" asp-for="Id" />
+                                <button type="submit" class="btn btn-danger" onclick="return confirm('Jeste li sigurni da želite obrisati ovaj meni?')">
+                                    <i class="fas fa-trash me-2"></i>Da, Obriši
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

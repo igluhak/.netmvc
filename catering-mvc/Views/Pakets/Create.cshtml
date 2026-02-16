@@ -1,0 +1,73 @@
+@model catering_mvc.Models.Paket
+
+@{
+    ViewData["Title"] = "Dodaj Novi Paket";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-plus me-3"></i>Dodaj Novi Paket</h1>
+        <p>Kreirajte novi catering paket</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Informacije o paketu</h4>
+                </div>
+                
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Naziv" class="form-label"></label>
+                                    <input asp-for="Naziv" class="form-control" placeholder="Unesite naziv paketa" />
+                                    <span asp-validation-for="Naziv" class="text-danger"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="BrojMenija" class="form-label"></label>
+                                    <input asp-for="BrojMenija" class="form-control" placeholder="Broj menija u paketu" />
+                                    <span asp-validation-for="BrojMenija" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Opis" class="form-label"></label>
+                            <textarea asp-for="Opis" class="form-control" rows="3" placeholder="Opišite paket..."></textarea>
+                            <span asp-validation-for="Opis" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DodatneUsluge" class="form-label"></label>
+                            <textarea asp-for="DodatneUsluge" class="form-control" rows="3" placeholder="Navedite dodatne usluge koje paket uključuje..."></textarea>
+                            <span asp-validation-for="DodatneUsluge" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left me-2"></i>Nazad
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Spremi Paket
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

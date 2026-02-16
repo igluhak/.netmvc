@@ -1,0 +1,172 @@
+@model IEnumerable<catering_mvc.Models.Meni>
+
+@{
+    ViewData["Title"] = "Pretraži Menije";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-search me-3"></i>Pretraži Menije</h1>
+        <p>Pronađite savršen meni za vašu priliku</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form method="get" asp-action="SearchByName">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="search-box">
+                                    <i class="fas fa-search search-icon"></i>
+                                    <input type="text" name="searchTerm" value="@ViewData["CurrentFilter"]" 
+                                           class="form-control" placeholder="Pretražite po nazivu, opisu, jelu..." />
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-search me-2"></i>Pretraži
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (ViewData["CurrentFilter"] != null)
+    {
+        <div class="row">
+            <div class="col-md-12">
+                <div class="alert alert-info d-flex justify-content-between align-items-center">
+                    <span>
+                        <i class="fas fa-info-circle me-2"></i>
+                        Rezultati pretrage za: "<strong>@ViewData["CurrentFilter"]</strong>"
+                        (@Model.Count() rezultata)
+                    </span>
+                    <a asp-action="SearchByName" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-times me-1"></i>Očisti
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (Model.Any())
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                    <div class="card menu-card h-100">
+                        <div class="price-badge">@Html.DisplayFor(modelItem => item.CijenaPoOsobi) €</div>
+                        
+                        <div class="card-header">
+                            <h5 class="mb-0">@Html.DisplayFor(modelItem => item.Naziv)</h5>
+                        </div>
+                        
+                        <div class="card-body d-flex flex-column">
+                            <p class="text-muted mb-3">@Html.DisplayFor(modelItem => item.Opis)</p>
+                            
+                            <div class="menu-details flex-grow-1">
+                                <div class="row mb-2">
+                                    <div class="col-sm-6">
+                                        <strong>Paket:</strong>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <span class="badge badge-gold">@Html.DisplayFor(modelItem => item.Paket.Naziv)</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-2">
+                                    <div class="col-sm-6">
+                                        <strong>Min. osoba:</strong>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        @Html.DisplayFor(modelItem => item.MinimalniBrojOsoba)
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <h6><i class="fas fa-utensils me-2"></i>Sastav menija:</h6>
+                                    <ul class="list-unstyled small">
+                                        <li><strong>Predjelo:</strong> @Html.DisplayFor(modelItem => item.Predjelo)</li>
+                                        <li><strong>Glavno:</strong> @Html.DisplayFor(modelItem => item.GlavnoJelo)</li>
+                                        <li><strong>Desert:</strong> @Html.DisplayFor(modelItem => item.Desert)</li>
+                                        <li><strong>Piće:</strong> @Html.DisplayFor(modelItem => item.Pice)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <div class="btn-group w-100" role="group">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card bg-light">
+                    <div class="card-body text-center">
+                        <h6><i class="fas fa-lightbulb me-2"></i>Savjeti za pretraživanje:</h6>
+                        <p class="mb-0 small text-muted">
+                            Možete pretraživati po nazivu menija, opisu, predjelu, glavnom jelu ili desertu.
+                            Koristite ključne riječi poput "riba", "meso", "vegetarijansko" za brže pronalaženje.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else if (ViewData["CurrentFilter"] != null)
+    {
+        <div class="row">
+            <div class="col-md-12">
+                <div class="text-center py-5">
+                    <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                    <h3 class="text-muted">Nema rezultata</h3>
+                    <p class="text-muted">Pokušajte s drugačijim pojmom pretrage ili:</p>
+                    <div class="mt-3">
+                        <a asp-action="Index" class="btn btn-primary me-2">
+                            <i class="fas fa-list me-2"></i>Pogledaj sve menije
+                        </a>
+                        <a asp-action="Create" class="btn btn-outline-primary">
+                            <i class="fas fa-plus me-2"></i>Dodaj novi meni
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-12">
+                <div class="text-center py-5">
+                    <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                    <h3>Dobrodošli u pretraživanje menija</h3>
+                    <p class="text-muted">Unesite pojam pretrage iznad da počnete tražiti menije.</p>
+                    <a asp-action="Index" class="btn btn-outline-primary mt-3">
+                        <i class="fas fa-list me-2"></i>ili pogledajte sve menije
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

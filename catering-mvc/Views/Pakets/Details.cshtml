@@ -1,0 +1,92 @@
+@model catering_mvc.Models.Paket
+
+@{
+    ViewData["Title"] = "Detalji Paketa";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-info-circle me-3"></i>@Html.DisplayFor(model => model.Naziv)</h1>
+        <p>Detaljan prikaz paketa</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">@Html.DisplayFor(model => model.Naziv)</h4>
+                    <span class="badge badge-gold fs-6">@Html.DisplayFor(model => model.BrojMenija) menija</span>
+                </div>
+                
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h5><i class="fas fa-align-left me-2"></i>Opis</h5>
+                            <p class="text-muted">@Html.DisplayFor(model => model.Opis)</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h5><i class="fas fa-concierge-bell me-2"></i>Dodatne usluge</h5>
+                            <p class="text-muted">@Html.DisplayFor(model => model.DodatneUsluge)</p>
+                        </div>
+                    </div>
+
+                    @if (Model.Meniji.Any())
+                    {
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h5><i class="fas fa-utensils me-2"></i>Meniji u paketu (@Model.Meniji.Count())</h5>
+                                <div class="row">
+                                    @foreach (var meni in Model.Meniji)
+                                    {
+                                        <div class="col-md-6 mb-3">
+                                            <div class="card bg-light">
+                                                <div class="card-body">
+                                                    <h6 class="card-title">@meni.Naziv</h6>
+                                                    <p class="card-text small text-muted">@meni.Opis</p>
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <span class="text-primary fw-bold">@meni.CijenaPoOsobi €</span>
+                                                        <a asp-controller="Menus" asp-action="Details" asp-route-id="@meni.Id" class="btn btn-sm btn-outline-primary">
+                                                            <i class="fas fa-eye"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Ovaj paket još nema dodijeljenih menija.
+                        </div>
+                    }
+                </div>
+                
+                <div class="card-footer bg-white">
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-2"></i>Nazad na listu
+                        </a>
+                        <div>
+                            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary me-2">
+                                <i class="fas fa-edit me-2"></i>Uredi
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model?.Id" class="btn btn-danger">
+                                <i class="fas fa-trash me-2"></i>Obriši
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

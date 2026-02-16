@@ -1,0 +1,122 @@
+@model IEnumerable<catering_mvc.Models.Paket>
+
+@{
+    ViewData["Title"] = "Naši Paketi";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-gift me-3"></i>Naši Paketi</h1>
+        <p>Izaberite paket koji najbolje odgovara vašim potrebama</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="alert alert-info mb-0" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Ukupno paketa: @Model.Count()
+                </div>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Dodaj Novi Paket
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-lg-4 col-md-6 mb-4 fade-in-up">
+                <div class="card h-100 menu-card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">@Html.DisplayFor(modelItem => item.Naziv)</h5>
+                        <span class="badge badge-gold">@Html.DisplayFor(modelItem => item.BrojMenija) menija</span>
+                    </div>
+                    
+                    <div class="card-body d-flex flex-column">
+                        <p class="text-muted mb-3">@Html.DisplayFor(modelItem => item.Opis)</p>
+                        
+                        <div class="package-info flex-grow-1">
+                            <h6><i class="fas fa-concierge-bell me-2"></i>Dodatne usluge:</h6>
+                            <p class="text-muted">@Html.DisplayFor(modelItem => item.DodatneUsluge)</p>
+                            
+                            @if (item.Meniji.Any())
+                            {
+                                <h6><i class="fas fa-utensils me-2"></i>Dostupni meniji (@item.Meniji.Count()):</h6>
+                                <div class="menus-list">
+                                    @foreach (var meni in item.Meniji.Take(3))
+                                    {
+                                        <div class="d-flex justify-content-between align-items-center mb-2 p-2 bg-light rounded">
+                                            <small class="text-truncate me-2">@meni.Naziv</small>
+                                            <small class="text-primary fw-bold">@meni.CijenaPoOsobi €</small>
+                                        </div>
+                                    }
+                                    @if (item.Meniji.Count() > 3)
+                                    {
+                                        <small class="text-muted">...i još @(item.Meniji.Count() - 3) menija</small>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning" role="alert">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <small>Nema dodijeljenih menija</small>
+                                </div>
+                            }
+                        </div>
+                        
+                        <div class="mt-auto">
+                            <div class="btn-group w-100" role="group">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger btn-sm">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="row">
+            <div class="col-md-12">
+                <div class="text-center py-5">
+                    <i class="fas fa-gift fa-3x text-muted mb-3"></i>
+                    <h3 class="text-muted">Nema dostupnih paketa</h3>
+                    <p class="text-muted">Dodajte svoj prvi catering paket.</p>
+                    <a asp-action="Create" class="btn btn-primary mt-3">
+                        <i class="fas fa-plus me-2"></i>Dodaj Prvi Paket
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .menus-list {
+        max-height: 200px;
+        overflow-y: auto;
+    }
+    
+    .package-info {
+        border-left: 3px solid var(--primary-gold);
+        padding-left: 15px;
+        background: linear-gradient(to right, #fefcf3, transparent);
+        border-radius: 0 8px 8px 0;
+        padding: 15px;
+        margin: 15px 0;
+    }
+</style>

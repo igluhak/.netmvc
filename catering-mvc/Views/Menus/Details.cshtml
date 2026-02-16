@@ -1,0 +1,113 @@
+@model catering_mvc.Models.Meni
+
+@{
+    ViewData["Title"] = "Detalji Menija";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-info-circle me-3"></i>@Html.DisplayFor(model => model.Naziv)</h1>
+        <p>Detaljan prikaz menija</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card menu-card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">@Html.DisplayFor(model => model.Naziv)</h4>
+                    <span class="price-badge position-static">@Html.DisplayFor(model => model.CijenaPoOsobi) €</span>
+                </div>
+                
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h5><i class="fas fa-align-left me-2"></i>Opis</h5>
+                            <p class="text-muted">@Html.DisplayFor(model => model.Opis)</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-gift me-2"></i>Paket</h6>
+                            <span class="badge badge-gold fs-6">@Html.DisplayFor(model => model.Paket.Naziv)</span>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-users me-2"></i>Minimalan broj osoba</h6>
+                            <p class="mb-0">@Html.DisplayFor(model => model.MinimalniBrojOsoba) osoba</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h5 class="mb-4"><i class="fas fa-utensils me-2"></i>Sastav Menija</h5>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-title text-primary">
+                                                <i class="fas fa-leaf me-2"></i>Predjelo
+                                            </h6>
+                                            <p class="card-text">@Html.DisplayFor(model => model.Predjelo)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-title text-success">
+                                                <i class="fas fa-drumstick-bite me-2"></i>Glavno jelo
+                                            </h6>
+                                            <p class="card-text">@Html.DisplayFor(model => model.GlavnoJelo)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-title text-warning">
+                                                <i class="fas fa-birthday-cake me-2"></i>Desert
+                                            </h6>
+                                            <p class="card-text">@Html.DisplayFor(model => model.Desert)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h6 class="card-title text-info">
+                                                <i class="fas fa-wine-glass me-2"></i>Piće
+                                            </h6>
+                                            <p class="card-text">@Html.DisplayFor(model => model.Pice)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-white">
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-2"></i>Nazad na listu
+                        </a>
+                        <div>
+                            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary me-2">
+                                <i class="fas fa-edit me-2"></i>Uredi
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model?.Id" class="btn btn-danger">
+                                <i class="fas fa-trash me-2"></i>Obriši
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

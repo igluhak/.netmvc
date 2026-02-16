@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Elite Catering</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/catering_mvc.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- Navigation -->
+    @await Html.PartialAsync(partialViewName: "_Navigation")
+
+    <!-- Main Content -->
+    <div class="main-content">
+        @RenderBody()
+    </div>
+
+    <!-- Footer -->
+    <footer class="elegant-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-utensils"></i> Elite Catering</h5>
+                    <p>Pružamo nezaboravna gastronomska iskustva za sve vaše posebne prilike.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Brze Veze</h5>
+                    <ul class="list-unstyled">
+                        <li><a asp-controller="Home" asp-action="Index"><i class="fas fa-home"></i> Početna</a></li>
+                        <li><a asp-controller="Menus" asp-action="Index"><i class="fas fa-book"></i> Naši Meniji</a></li>
+                        <li><a asp-controller="Pakets" asp-action="Index"><i class="fas fa-gift"></i> Paketi</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Kontakt</h5>
+                    <p><i class="fas fa-phone"></i> +385 1 234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@elitecatering.hr</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Zagreb, Hrvatska</p>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2026 Elite Catering. Sva prava pridržana.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
